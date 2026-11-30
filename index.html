@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="重案组之虎的个人作品集。12 年研发经验，做过前端，也做过后端。这里会陆续整理我做过的产品。">
+  <title>重案组之虎 · 个人作品集</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffb34b'/%3E%3Cpath d='M15 18h34l-7 7H22zm7 12h20l-6 7h-8zm6 12h8v8h-8z' fill='%231e252b'/%3E%3C/svg%3E">
+  <style>
+    @font-face { font-family: 'Tiger Serif'; font-style: normal; font-weight: 700; font-display: swap; src: url('data:font/woff2;base64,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'); }
+    :root { --paper:#f7f8fa; --ink:#20282e; --muted:#626b73; --line:#dce1e5; --accent:#ffb34b; --white:#fff; --focus:#916000; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:32px; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:"PingFang SC","Microsoft YaHei",sans-serif; font-size:16px; line-height:1.7; -webkit-font-smoothing:antialiased; }
+    ::selection { background:var(--accent); color:var(--ink); }
+    a { color:inherit; text-decoration:none; text-underline-offset:5px; }
+    a:focus-visible { outline:3px solid var(--focus); outline-offset:6px; border-radius:3px; }
+    button, a { -webkit-tap-highlight-color:transparent; }
+    svg { display:block; }
+    .wrap { width:min(1184px,calc(100% - 112px)); margin-inline:auto; }
+    .skip { position:absolute; left:16px; top:-100px; z-index:10; padding:10px 16px; background:var(--ink); color:var(--white); }
+    .skip:focus { top:12px; }
+    header { border-bottom:1px solid var(--line); }
+    .navigation { min-height:96px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:12px; font-size:17px; font-weight:600; letter-spacing:.015em; }
+    .brand-mark { width:34px; height:34px; }
+    nav { display:flex; align-items:center; gap:36px; font-size:14px; }
+    nav a { padding-block:10px; color:var(--muted); }
+    nav a:hover { color:var(--ink); text-decoration:underline; }
+    .hero { padding-block:112px 108px; display:grid; grid-template-columns:1.65fr 1fr; align-items:center; gap:70px; }
+    h1,h2,h3,p { margin:0; }
+    h1 { font-family:'Tiger Serif',"Songti SC",serif; font-size:clamp(52px,6.3vw,88px); line-height:1.25; font-weight:700; letter-spacing:-.03em; white-space:nowrap; }
+    .intro { margin-top:28px; font-size:clamp(24px,2.5vw,32px); font-weight:500; line-height:1.55; letter-spacing:-.02em; }
+    .summary { margin-top:22px; color:var(--muted); font-size:17px; line-height:1.9; max-width:34em; }
+    .actions { display:flex; flex-wrap:wrap; align-items:center; gap:24px; margin-top:34px; }
+    .button { display:inline-flex; min-height:50px; padding:12px 22px; align-items:center; justify-content:center; gap:10px; border:1px solid var(--ink); border-radius:6px; background:var(--ink); color:var(--white); font-size:15px; font-weight:500; transition:background .2s ease-out; }
+    .button:hover { background:#3b464e; }
+    .text-link { display:inline-flex; gap:9px; align-items:center; min-height:48px; font-size:15px; }
+    .text-link:hover { text-decoration:underline; }
+    .emblem { margin:0; position:relative; aspect-ratio:1 / 1.06; display:flex; align-items:center; justify-content:center; background:var(--accent); border-radius:4px; isolation:isolate; transform:rotate(3deg); animation:arrive .8s cubic-bezier(.16,1,.3,1) both; }
+    .emblem:before,.emblem:after { content:""; position:absolute; inset:17px; border:1px solid #20282e57; pointer-events:none; }
+    .emblem:after { inset:24px; border-color:#20282e26; }
+    .tiger-character { font-family:'Tiger Serif',"Songti SC",serif; font-weight:700; font-size:clamp(150px,17vw,230px); line-height:1; transform:translateY(-10px); }
+    .emblem-caption { position:absolute; bottom:38px; left:0; right:0; text-align:center; font-size:13px; letter-spacing:.24em; font-weight:600; }
+    .stripe { position:absolute; top:0; width:14px; background:var(--ink); height:30px; transform:skewX(-20deg); }
+    .stripe.one { right:53px; } .stripe.two { right:77px; height:42px; } .stripe.three { right:101px; height:26px; }
+    .experience { border-top:1px solid var(--line); padding-block:24px; display:flex; align-items:center; justify-content:space-between; gap:20px; color:var(--muted); font-size:14px; }
+    .experience strong { font-weight:500; color:var(--ink); }
+    .expertise { display:flex; gap:24px; align-items:center; }
+    .expertise span+span { padding-left:24px; border-left:1px solid #c5cdd3; }
+    .works { border-top:1px solid var(--line); padding-block:80px 96px; }
+    h2 { font-size:32px; line-height:1.4; font-weight:600; letter-spacing:-.025em; text-wrap:balance; }
+    .section-copy { margin-top:16px; color:var(--muted); font-size:16px; line-height:1.85; }
+    .collection-nav { display:flex; flex-wrap:wrap; column-gap:32px; row-gap:4px; margin-top:28px; padding-bottom:18px; border-bottom:1px solid var(--line); }
+    .collection-nav a { display:flex; align-items:center; min-height:44px; color:var(--muted); font-size:15px; }
+    .collection-nav a:hover { color:var(--ink); text-decoration:underline; }
+    .portfolio-section { padding-block:52px 64px; border-bottom:1px solid var(--line); }
+    h3 { font-size:25px; line-height:1.45; font-weight:600; letter-spacing:-.02em; }
+    .project { margin-top:28px; display:grid; grid-template-columns:1.12fr 1fr; align-items:center; gap:52px; }
+    .project figure { margin:0; min-width:0; }
+    .project-visual { display:flex; justify-content:center; align-items:center; background:#e9edf0; padding:22px; border-radius:12px; overflow:hidden; }
+    .project-visual img { display:block; width:100%; height:330px; object-fit:cover; object-position:top; border-radius:4px; }
+    .project-visual.app { background:#e5eee8; }
+    .project-visual.app img { width:216px; height:384px; object-fit:contain; }
+    .project-visual.web { background:#e4eeec; }
+    .project-visual.web img { height:330px; object-fit:contain; }
+    figcaption { margin-top:12px; display:flex; justify-content:space-between; align-items:baseline; gap:12px; color:var(--muted); font-size:13px; }
+    figcaption a { text-decoration:underline; white-space:nowrap; min-height:32px; }
+    .carousel-stage { touch-action:pan-y; user-select:none; }
+    .carousel [hidden] { display:none; }
+    .carousel-slide { animation:carousel-fade .2s ease-out; }
+    .carousel-controls { display:grid; grid-template-columns:44px 1fr 44px; align-items:center; margin-top:10px; gap:8px; }
+    .carousel button { appearance:none; font:inherit; color:var(--ink); background:transparent; cursor:pointer; padding:0; touch-action:manipulation; }
+    .carousel-step { display:grid; place-items:center; width:44px; height:44px; border:1px solid #c5cdd3; border-radius:50%; }
+    .carousel-step:hover { background:#e9edf0; }
+    .carousel-dots { display:flex; align-items:center; justify-content:center; }
+    .carousel-dot { display:grid; place-items:center; width:44px; height:44px; border:0; }
+    .carousel-dot:after { content:""; display:block; width:7px; height:7px; background:#9aa5ad; border-radius:50%; }
+    .carousel-dot[aria-pressed="true"]:after { width:18px; border-radius:6px; background:var(--ink); }
+    .carousel:focus-visible,.carousel button:focus-visible { outline:3px solid var(--focus); outline-offset:4px; }
+    @keyframes carousel-fade { from { opacity:.5; } to { opacity:1; } }
+    .project-copy { min-width:0; }
+    h4 { margin:0; font-size:30px; line-height:1.4; font-weight:600; letter-spacing:-.025em; overflow-wrap:anywhere; }
+    .project-lead { margin-top:14px; font-size:20px; line-height:1.6; font-weight:500; }
+    .project-description { margin-top:14px; font-size:15px; line-height:1.9; color:var(--muted); }
+    .project-features { margin:20px 0 0; padding-left:20px; color:var(--ink); font-size:14px; line-height:1.9; }
+    .project-features li+li { margin-top:4px; }
+    .project-links { display:flex; flex-wrap:wrap; gap:12px 24px; margin-top:22px; font-size:15px; }
+    .project-links a { min-height:44px; display:inline-flex; align-items:center; text-decoration:underline; }
+    .project-links a:hover,figcaption a:hover { color:#865400; }
+    .project-note { margin-top:18px; color:var(--muted); font-size:13px; line-height:1.85; }
+    .availability { margin-top:22px; font-size:14px; color:var(--muted); }
+    .pending-grid { display:grid; grid-template-columns:1fr 1fr; gap:64px; padding-top:56px; }
+    .pending { display:grid; grid-template-columns:48px 1fr; gap:20px; align-items:start; }
+    .pending svg { width:40px; height:48px; color:#747f88; }
+    .pending p { margin-top:12px; font-size:15px; line-height:1.85; color:var(--muted); }
+    .pending .pending-status { margin-top:16px; font-size:13px; color:var(--muted); }
+    .contact { padding-block:82px 70px; background:var(--ink); color:var(--paper); }
+    .contact-inner { display:flex; align-items:flex-start; justify-content:space-between; gap:56px; }
+    .contact h2 { font-size:clamp(32px,3.5vw,46px); line-height:1.5; font-weight:500; }
+    .contact p { margin-top:20px; color:#b4bec6; font-size:15px; }
+    .contact-details { padding-top:12px; max-width:100%; }
+    .email { display:block; font-size:clamp(20px,2.4vw,28px); line-height:1.5; padding-bottom:10px; border-bottom:1px solid #77838d; letter-spacing:-.015em; overflow-wrap:anywhere; transition:color .2s ease-out; }
+    .email:hover { color:var(--accent); }
+    .contact a:focus-visible { outline-color:var(--accent); }
+    .contact .email-hint { margin-top:12px; font-size:13px; }
+    footer { background:var(--ink); color:#b4bec6; }
+    .footer-inner { border-top:1px solid #465058; padding-block:26px; display:flex; justify-content:space-between; align-items:center; gap:16px; font-size:12px; }
+    .footer-inner a { padding:8px 0; }
+    .footer-inner a:hover { color:var(--white); text-decoration:underline; }
+    footer a:focus-visible { outline-color:var(--accent); }
+    @keyframes arrive { from { transform:rotate(0deg) translateY(8px); } to { transform:rotate(3deg) translateY(0); } }
+    @media (min-width:1500px) { .hero { padding-block:140px 128px; } }
+    @media (max-width:1000px) { .wrap { width:calc(100% - 72px); } .hero { gap:40px; padding-block:88px; grid-template-columns:1.55fr 1fr; } h1 { font-size:clamp(50px,6.3vw,70px); } .tiger-character { font-size:clamp(140px,19vw,200px); } .emblem-caption { bottom:28px; font-size:11px; } .project { gap:32px; } .project-visual { padding:16px; } h4 { font-size:26px; } }
+    @media (max-width:700px) {
+      .wrap { width:calc(100% - 48px); }
+      .navigation { min-height:80px; gap:12px; }
+      .brand { font-size:14px; gap:8px; }
+      .brand-mark { width:28px; height:28px; }
+      nav { gap:18px; font-size:13px; }
+      nav .about-link { display:none; }
+      .hero { grid-template-columns:1fr; gap:56px; padding-block:64px 60px; }
+      h1 { font-size:clamp(42px,10.8vw,72px); }
+      .intro { margin-top:24px; font-size:25px; }
+      .summary { font-size:16px; margin-top:18px; }
+      .actions { margin-top:28px; gap:22px; }
+      .emblem { width:66%; max-width:280px; justify-self:end; margin-right:7px; aspect-ratio:1.08; }
+      .tiger-character { font-size:clamp(108px,34vw,150px); transform:translateY(-16px); }
+      .emblem-caption { bottom:27px; font-size:11px; }
+      .emblem:before { inset:14px; } .emblem:after { inset:20px; }
+      .experience { align-items:flex-start; font-size:12px; padding-block:20px; }
+      .expertise { gap:12px; } .expertise span+span { padding-left:12px; }
+      .works { padding-block:56px 64px; }
+      h2 { font-size:28px; }
+      .section-copy { margin-top:12px; font-size:15px; }
+      .collection-nav { column-gap:22px; margin-top:20px; padding-bottom:14px; }
+      .collection-nav a { font-size:14px; }
+      .portfolio-section { padding-block:36px 44px; }
+      h3 { font-size:23px; }
+      h4 { font-size:27px; }
+      .project { margin-top:22px; grid-template-columns:1fr; gap:24px; }
+      .project-visual { padding:14px; }
+      .project-visual img { height:250px; }
+      .project-visual.web img { height:250px; }
+      .project-visual.app img { width:180px; height:320px; }
+      .project-lead { font-size:19px; }
+      .project-description { font-size:15px; }
+      figcaption { font-size:12px; }
+      .pending-grid { grid-template-columns:1fr; gap:36px; padding-top:40px; }
+      .pending { grid-template-columns:36px 1fr; gap:18px; }
+      .pending svg { width:32px; height:40px; }
+      .contact { padding-block:58px 52px; }
+      .contact-inner { flex-direction:column; gap:36px; }
+      .contact h2 { font-size:34px; }
+      .contact-details { padding:0; width:100%; }
+      .email { font-size:clamp(19px,5.2vw,27px); }
+      .footer-inner { font-size:11px; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*:before,*:after { animation:none!important; transition:none!important; } }
+  </style>
+<!-- Embedded Noto Serif SC title subset. Font license follows.
+Copyright 2012 Google Inc. All Rights Reserved.
+
+This Font Software is licensed under the SIL Open Font License,
+Version 1.1.
+
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software
+components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to,
+deleting, or substituting -- in part or in whole -- any of the
+components of the Original Version, by changing formats or by porting
+the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed,
+modify, redistribute, and sell modified and unmodified copies of the
+Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in
+Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the
+corresponding Copyright Holder. This restriction only applies to the
+primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created using
+the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <div class="wrap navigation">
+      <a class="brand" href="#top" aria-label="重案组之虎，返回顶部">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#ffb34b"/><path d="M9 10h22l-5 5H14zm5 9h12l-4 5h-4zm4 9h4v4h-4z" fill="#20282e"/></svg>
+        <span>重案组之虎</span>
+      </a>
+      <nav aria-label="主导航"><a href="#work">作品</a><a class="about-link" href="#about">关于</a><a href="#contact">联系</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero" id="about" aria-labelledby="name">
+      <div>
+        <h1 id="name">重案组之虎</h1>
+        <p class="intro">做过前端，<br>也写过后端。</p>
+        <p class="summary">12 年研发经验。<br>这里会陆续整理我做过的产品，<br>把想法变成作品的过程，也值得分享。</p>
+        <div class="actions">
+          <a class="button" href="#work">看看我的作品</a>
+          <a class="text-link" href="mailto:sunshitao2@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>邮件联系</a>
+        </div>
+      </div>
+      <div class="emblem" aria-hidden="true"><span class="stripe one"></span><span class="stripe two"></span><span class="stripe three"></span><span class="tiger-character">虎</span><span class="emblem-caption">前端 · 后端 · 产品</span></div>
+    </section>
+    <div class="wrap experience"><span><strong>12 年</strong> 研发经验</span><div class="expertise"><span>前端开发</span><span>后端开发</span></div></div>
+    <section class="wrap works" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">作品与记录</h2>
+      <p class="section-copy">做一些自己会用的产品，也把学习和实践慢慢记下来。</p>
+      <nav class="collection-nav" aria-label="作品分类">
+        <a href="#tools">小工具</a><a href="#apps">APP</a><a href="#websites">Web 网站</a><a href="#ai-learning">AI 学习</a><a href="#blog">博客文章</a>
+      </nav>
+
+      <section class="portfolio-section" id="tools" aria-labelledby="tools-title">
+        <h3 id="tools-title">小工具</h3>
+        <article class="project" aria-labelledby="signalforge-title">
+          <figure class="carousel" role="region" aria-roledescription="轮播" aria-label="SignalForge 产品截图" tabindex="0">
+            <div class="carousel-stage">
+              <div class="project-visual  carousel-slide" data-caption="SignalForge · 情报报告界面"><img src="assets/signalforge.png" alt="SignalForge：AI 投融资情报报告，按来源展示融资、模型和产品变化" width="862" height="1393" loading="eager" draggable="false"></div>
+              <div class="project-visual  carousel-slide" data-caption="SignalForge · AI 新产品速读" hidden><img src="assets/signalforge-2.png" alt="SignalForge：AI 新产品列表，展示中文速读、关注原因和继续对话入口" width="866" height="1391" loading="eager" draggable="false"></div>
+              <div class="project-visual  carousel-slide" data-caption="SignalForge · 全部情报检索" hidden><img src="assets/signalforge-3.png" alt="SignalForge：全部情报界面，按类别浏览并搜索资讯、仓库和产品" width="869" height="1386" loading="eager" draggable="false"></div>
+            </div>
+            <div class="carousel-controls" hidden>
+              <button class="carousel-step" type="button" data-direction="-1" aria-label="上一张截图"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+              <div class="carousel-dots" role="group" aria-label="选择截图">
+                <button class="carousel-dot" type="button" aria-label="查看第 1 张：情报报告界面" aria-pressed="true"></button>
+                <button class="carousel-dot" type="button" aria-label="查看第 2 张：AI 新产品速读" aria-pressed="false"></button>
+                <button class="carousel-dot" type="button" aria-label="查看第 3 张：全部情报检索" aria-pressed="false"></button>
+              </div>
+              <button class="carousel-step" type="button" data-direction="1" aria-label="下一张截图"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+            </div>
+            <figcaption><span class="carousel-caption" aria-live="polite">1 / 3 · SignalForge · 情报报告界面</span><a href="assets/signalforge.png" target="_blank" rel="noopener">查看大图</a></figcaption>
+          </figure>
+          <div class="project-copy">
+            <h4 id="signalforge-title">SignalForge</h4>
+            <p class="project-lead">从刷到消息，到看懂变化。</p>
+            <p class="project-description">一个 DeepSeek Harness 插件，把近 7 天的 AI 投融资、模型发布和产品动态整理为可核对的情报。保留来源、区分确认状态，再从分散的信息里提炼趋势信号，帮助自己少花时间找资料、多一点依据做判断。</p>
+            <ul class="project-features"><li>融资、模型、产品三张表，金额与估值分开呈现</li><li>中文速读、分类检索，也能带着上下文继续对话</li><li>支持论文精读，趋势信号附带证据与边界</li></ul>
+            <div class="project-links"><a href="https://zhuanlan.zhihu.com/p/2108679720183321630" target="_blank" rel="noopener noreferrer">阅读产品介绍</a><a href="https://github.com/sunstdot/signalforge-dsh" target="_blank" rel="noopener noreferrer">查看开源项目</a></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="portfolio-section" id="apps" aria-labelledby="apps-title">
+        <h3 id="apps-title">APP</h3>
+        <article class="project" aria-labelledby="lightmoment-title">
+          <figure class="carousel" role="region" aria-roledescription="轮播" aria-label="轻刻 产品截图" tabindex="0">
+            <div class="carousel-stage">
+              <div class="project-visual app carousel-slide" data-caption="轻刻 · 今日手记"><img src="assets/lightmoment.png" alt="轻刻：今日能量收支及饮食、运动和体重记录入口" width="450" height="800" loading="eager" draggable="false"></div>
+              <div class="project-visual app carousel-slide" data-caption="轻刻 · 今日计划" hidden><img src="assets/lightmoment-2.png" alt="轻刻：体重目标、每日运动安排和参考餐单" width="450" height="800" loading="eager" draggable="false"></div>
+              <div class="project-visual app carousel-slide" data-caption="轻刻 · 体重趋势" hidden><img src="assets/lightmoment-3.png" alt="轻刻：近 7 天体重曲线及摄入与消耗趋势" width="450" height="800" loading="eager" draggable="false"></div>
+            </div>
+            <div class="carousel-controls" hidden>
+              <button class="carousel-step" type="button" data-direction="-1" aria-label="上一张截图"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+              <div class="carousel-dots" role="group" aria-label="选择截图">
+                <button class="carousel-dot" type="button" aria-label="查看第 1 张：今日手记" aria-pressed="true"></button>
+                <button class="carousel-dot" type="button" aria-label="查看第 2 张：今日计划" aria-pressed="false"></button>
+                <button class="carousel-dot" type="button" aria-label="查看第 3 张：体重趋势" aria-pressed="false"></button>
+              </div>
+              <button class="carousel-step" type="button" data-direction="1" aria-label="下一张截图"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+            </div>
+            <figcaption><span class="carousel-caption" aria-live="polite">1 / 3 · 轻刻 · 今日手记</span><a href="assets/lightmoment.png" target="_blank" rel="noopener">查看大图</a></figcaption>
+          </figure>
+          <div class="project-copy">
+            <h4 id="lightmoment-title">轻刻</h4>
+            <p class="project-lead">记录每一餐，看懂每天的热量收支。</p>
+            <p class="project-description">一款把饮食、运动和称重放进同一本日记的体重管理 APP。记录正餐、零食和饮料，查看每日摄入与消耗，再用近 7 天或 30 天的趋势对照自己的记录，让日常管理更有条理。</p>
+            <ul class="project-features"><li>一餐可记多种食物，也支持拍照识别后校正食材</li><li>汇总每日能量收支，查看体重与收支趋势</li><li>手动记录可离线使用，AI 估算和食谱生成按需配置</li></ul>
+            <p class="project-note">热量与消耗均为估算值。AI 功能需自行配置模型服务，可能产生第三方费用。</p>
+            <p class="availability">下载入口待补充</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="portfolio-section" id="websites" aria-labelledby="websites-title">
+        <h3 id="websites-title">Web 网站</h3>
+        <article class="project" aria-labelledby="topdown-title">
+          <figure class="carousel" role="region" aria-roledescription="轮播" aria-label="TopDown Learning 产品截图" tabindex="0">
+            <div class="carousel-stage">
+              <div class="project-visual web carousel-slide" data-caption="TopDown Learning · 学习主界面"><img src="assets/topdown.jpg" alt="TopDown Learning：行动步骤、增量微课与学习雷达的三栏界面" width="1728" height="794" loading="eager" draggable="false"></div>
+              <div class="project-visual web carousel-slide" data-caption="TopDown Learning · 张量交互图解" hidden><img src="assets/topdown-2.jpg" alt="TopDown Learning：张量阶数与形状的 3D 交互演示" width="1728" height="794" loading="eager" draggable="false"></div>
+              <div class="project-visual web carousel-slide" data-caption="TopDown Learning · 前向计算与梯度回流" hidden><img src="assets/topdown-3.jpg" alt="TopDown Learning：计算图展示前向数值和反向梯度流动" width="1728" height="794" loading="eager" draggable="false"></div>
+            </div>
+            <div class="carousel-controls" hidden>
+              <button class="carousel-step" type="button" data-direction="-1" aria-label="上一张截图"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+              <div class="carousel-dots" role="group" aria-label="选择截图">
+                <button class="carousel-dot" type="button" aria-label="查看第 1 张：学习主界面" aria-pressed="true"></button>
+                <button class="carousel-dot" type="button" aria-label="查看第 2 张：张量交互图解" aria-pressed="false"></button>
+                <button class="carousel-dot" type="button" aria-label="查看第 3 张：前向计算与梯度回流" aria-pressed="false"></button>
+              </div>
+              <button class="carousel-step" type="button" data-direction="1" aria-label="下一张截图"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+            </div>
+            <figcaption><span class="carousel-caption" aria-live="polite">1 / 3 · TopDown Learning · 学习主界面</span><a href="assets/topdown.jpg" target="_blank" rel="noopener">查看大图</a></figcaption>
+          </figure>
+          <div class="project-copy">
+            <h4 id="topdown-title">TopDown Learning</h4>
+            <p class="project-lead">把“想学会”，拆成下一步能做的事。</p>
+            <p class="project-description">从一本书和一个学习目标出发，生成可以逐步推进的行动计划。每一步把知识点、原书阅读位置、动手练习和自测放在一起；遇到抽象概念，还能配合交互图解和 AI 讲解继续理解。</p>
+            <ul class="project-features"><li>行动步骤包含难度、预计用时和具体交付物</li><li>增量微课、断点备忘与自测，帮助衔接每次学习</li><li>概念图谱、交互演示和学习雷达，串起知识与延伸资料</li></ul>
+            <p class="availability">公开访问入口待补充，先通过界面了解产品。</p>
+          </div>
+        </article>
+      </section>
+
+      <div class="pending-grid">
+        <section class="pending" id="ai-learning" aria-labelledby="ai-title">
+          <svg viewBox="0 0 40 48" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 14 20 6l12 8v16l-12 8-12-8zM8 14l12 8 12-8M20 22v16"/><circle cx="20" cy="6" r="3" fill="#f7f8fa"/><circle cx="8" cy="30" r="3" fill="#f7f8fa"/><circle cx="32" cy="30" r="3" fill="#f7f8fa"/></svg>
+          <div><h3 id="ai-title">AI 学习</h3><p>把学习过程留在这里，让零散的理解慢慢连成线。</p><p class="pending-status">内容待补充</p></div>
+        </section>
+        <section class="pending" id="blog" aria-labelledby="blog-title">
+          <svg viewBox="0 0 40 48" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M7 4h18l9 9v30H7zM25 4v10h9M14 22h13M14 28h13M14 34h8"/></svg>
+          <div><h3 id="blog-title">博客文章</h3><p>产品背后的想法、开发中的发现，慢慢写下来。</p><p class="pending-status">文章待补充</p></div>
+        </section>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div><h2 id="contact-title">聊聊产品，<br>也聊聊代码。</h2><p>有想交流的，欢迎给我写封邮件。</p></div>
+        <div class="contact-details"><a class="email" href="mailto:sunshitao2@gmail.com">sunshitao2@gmail.com</a><p class="email-hint">点击邮箱，打开邮件应用</p></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>© 2026 重案组之虎</span><a href="#top">回到顶部</a></div></footer>
+  <script>
+    document.querySelectorAll('.carousel').forEach(carousel => {
+      const slides = [...carousel.querySelectorAll('.carousel-slide')];
+      const dots = [...carousel.querySelectorAll('.carousel-dot')];
+      const caption = carousel.querySelector('.carousel-caption');
+      const fullSizeLink = carousel.querySelector('figcaption a');
+      const stage = carousel.querySelector('.carousel-stage');
+      let current = 0;
+      let gesture = null;
+      function show(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => { slide.hidden = i !== current; });
+        dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === current)));
+        caption.textContent = `${current + 1} / ${slides.length} · ${slides[current].dataset.caption}`;
+        fullSizeLink.setAttribute('href', slides[current].querySelector('img').getAttribute('src'));
+      }
+      carousel.querySelectorAll('[data-direction]').forEach(button => {
+        button.addEventListener('click', () => show(current + Number(button.dataset.direction)));
+      });
+      dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+      carousel.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey) return;
+        event.preventDefault();
+        show(current + (event.key === 'ArrowRight' ? 1 : -1));
+      });
+      stage.addEventListener('pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0) return;
+        gesture = { x: event.clientX, y: event.clientY, id: event.pointerId };
+        stage.setPointerCapture(event.pointerId);
+      });
+      stage.addEventListener('pointerup', event => {
+        if (!gesture || event.pointerId !== gesture.id) return;
+        const dx = event.clientX - gesture.x;
+        const dy = event.clientY - gesture.y;
+        gesture = null;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) show(current + (dx < 0 ? 1 : -1));
+      });
+      stage.addEventListener('pointercancel', () => { gesture = null; });
+      carousel.querySelector('.carousel-controls').hidden = false;
+    });
+  </script>
+</body>
+</html>
