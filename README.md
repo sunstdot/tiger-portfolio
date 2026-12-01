@@ -104,6 +104,8 @@ pnpm lint       # ESLint
 3. 在 **Build and deployment → Source** 选择 **GitHub Actions**；
 4. 之后每次推送到 `main`，Actions 会自动构建并发布。
 
+部署工作流会尝试通过 API 自动把 Pages source 切到 **GitHub Actions**。如果仓库权限不允许，这一步会失败但不影响构建；这时仍需要在 Settings → Pages 手动选择一次。页面偶尔显示成源码入口（`/src/main.tsx` 404），通常就是 Pages 还在用「Deploy from a branch」的旧构建。
+
 首次部署完成后，地址是：
 
 ```text

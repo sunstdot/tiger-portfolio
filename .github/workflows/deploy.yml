@@ -41,6 +41,39 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Use GitHub Actions as Pages source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/pages"
+          code=$(curl -sS -o /tmp/pages.json -w '%{http_code}' \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$api")
+          echo "GET Pages config: HTTP $code"
+          cat /tmp/pages.json || true
+
+          if [ "$code" = "200" ]; then
+            build_type=$(jq -r '.build_type // "unknown"' /tmp/pages.json)
+            echo "Current Pages build_type: $build_type"
+
+            if [ "$build_type" != "workflow" ]; then
+              echo "Switching Pages source to GitHub Actions..."
+              curl -sS -X PUT "$api" \
+                -H "Authorization: Bearer ${GH_TOKEN}" \
+                -H "Accept: application/vnd.github+json" \
+                -H "X-GitHub-Api-Version: 2022-11-28" \
+                -d '{"build_type":"workflow"}' \
+                -o /tmp/pages-put.json -w 'PUT Pages config: HTTP %{http_code}\n'
+              cat /tmp/pages-put.json || true
+
+              # 让本次 push 触发的旧版 branch 构建先结束，避免它覆盖 Actions 的部署。
+              sleep 20
+            fi
+          fi
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 

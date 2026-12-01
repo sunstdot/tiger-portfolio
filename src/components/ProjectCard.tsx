@@ -17,12 +17,15 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
       aria-labelledby={`${project.id}-title`}
     >
       <header className="project-head">
-        <span className="project-index">{project.index}</span>
-        <span className="project-category">{project.categoryLabel}</span>
-        <span className={`project-status${isLive ? ' is-live' : ''}`}>
-          <span className="status-dot" aria-hidden="true" />
-          {project.status}
-        </span>
+        <div className="project-heading-meta">
+          <span className="project-index">{project.index}</span>
+          <span className="project-category">{project.categoryLabel}</span>
+          <span className="project-divider" aria-hidden="true" />
+          <span className={`project-status${isLive ? ' is-live' : ''}`}>
+            <span className="status-dot" aria-hidden="true" />
+            {project.status}
+          </span>
+        </div>
       </header>
 
       <div className="project-body">
