@@ -547,7 +547,26 @@ button:focus-visible,
    Section bar / heading
    ========================================================= */
 .section-bar {
+  position: sticky;
+  top: 77px;
+  z-index: 90;
   border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--paper);
+}
+
+.works .section-bar,
+.about .section-bar {
+  background: var(--band);
+}
+
+.notes .section-bar {
+  background: var(--paper);
+}
+
+.contact .section-bar {
+  position: static;
+  background: var(--dark);
 }
 
 .section-bar-inner {
@@ -596,6 +615,7 @@ button:focus-visible,
 
 .section-bar.is-invert {
   border-top-color: var(--paper);
+  border-bottom-color: var(--dark-line);
 }
 
 .section-bar.is-invert .section-bar-label {
@@ -1802,6 +1822,10 @@ button:focus-visible,
 @media (max-width: 900px) {
   .header-inner {
     height: 68px;
+  }
+
+  .section-bar {
+    top: 69px;
   }
 
   .hero-grid {
