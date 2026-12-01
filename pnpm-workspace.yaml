@@ -1,0 +1,4 @@
+# pnpm 11 默认不执行依赖的安装脚本，这里显式允许构建所需的两个包。
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
