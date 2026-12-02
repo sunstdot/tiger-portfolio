@@ -67,8 +67,6 @@ export function Works({ onOpen }: WorksProps) {
               )
             })}
           </div>
-
-          <p className="toolbar-hint">点击截图可放大</p>
         </div>
 
         <p className="sr-only" role="status" aria-live="polite">
